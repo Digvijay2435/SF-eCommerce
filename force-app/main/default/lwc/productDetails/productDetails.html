@@ -1,0 +1,65 @@
+<template>
+
+    <c-e-commerce-nav-menu onsearch={onProductSearch}></c-e-commerce-nav-menu>
+
+    <section>
+        <div class="container" if:true={product}>
+            <div class="images-container">
+                <div class="product-image">
+                    <img src={product.imageUrl} alt={product.name}>
+                </div>
+                <div class="actions">
+                    <button class="add-to-cart" data-id={product._id} onclick={addToCart}>Add To Cart</button>
+                    <button class="buy-now" onclick={onBuyNow}>Buy Now</button>
+                </div>
+            </div>
+
+            <div class="details-conatiner">
+                <div class="heading">
+                    <h1>{product.name}</h1>
+                </div>
+                <div class="rating-reviews">
+                    <div class="rating">
+                        <lightning-icon icon-name="utility:favorite" alternative-text="Rating" size="xx-small"
+                            title="Rating"></lightning-icon>
+                        <h3>{product.rating}</h3>
+                    </div>
+                    <h3>{product.reviews_count} Ratings</h3>
+                </div>
+                <div class="product-pricing">
+                    <h1 class="pricing">{product.currency} {product.price}</h1>
+                </div>
+                <div class="other-details">
+                    <div class="product-descripton">
+                        <label for="description">Description</label>
+                        <div class="description">
+                            <span>{product.description}</span>
+                        </div>
+                    </div>
+                    <div class="colors-available">
+                        <label for="colors">Color</label>
+                        <ul class="colors">
+                            <template for:each={product.colors_available} for:item="color">
+                                <li key={color} class="color">{color}</li>
+                            </template>
+                        </ul>
+                    </div>
+                    <div class="delivery-info">
+                        <label for="delivery-details">Delivery</label>
+                        <div class="delivery">
+                            // In Progress
+                        </div>
+                    </div>
+                    <div class="specifications">
+                        <label for="specifications">Specifications</label>
+                        <ul class="specfications">
+                            <template for:each={product.features} for:item="feature">
+                                <li key={feature}>{feature}</li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>

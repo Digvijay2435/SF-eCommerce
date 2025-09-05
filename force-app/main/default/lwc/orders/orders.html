@@ -1,0 +1,61 @@
+<template>
+    <c-e-commerce-nav-menu></c-e-commerce-nav-menu>
+   
+
+    <section>
+        
+        <div class="spinner" if:true={displaySpinner}>
+            <c-spinner></c-spinner>
+        </div>
+
+        <div class="orders-container" if:false={displaySpinner}>
+            <ul class="breadcrumb">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">My Account</a></li>
+                <li>Orders</li>
+            </ul>
+            
+            <div class="unauthorized-user" if:true={noOrders}>
+                <div class="empty-cart-container">
+                    <img src={emptyCartImg} alt="Empty Cart">
+                    <h2>You haven’t placed any orders yet.</h2>
+                    <h2>Ready to make your first purchase? We can’t wait to serve you !</h2>
+                    <button class="slds-button slds-button_brand" onclick={navigateToHomePage}>Shop Now</button>
+                </div>
+            </div>
+
+            <div class="orders" if:true={orderData}>
+                <template for:each={orderData} for:item="data">
+                    <div class="order-card" key={data._id}>
+                        <div class="products">
+                            <template for:each={data.items} for:item="item">
+                                <div key={item.productId._id} class="product-card">
+                                    <div class="product-image">
+                                        <img src={item.productId.imageUrl} alt="Product Image">
+                                    </div>
+                                    <div class="product-info">
+                                        <h2>{item.productId.name}</h2>
+                                        <P>{item.productId.description}</P>
+                                        <h1> {item.productId.price}</h1>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+    
+                        <div class="delivery-details">
+                            <span class="order-id">Order-#{data._id}</span>
+                            <h5 class="delivery-status" data-status={data.deliveryStatus}>
+                                <span class="dot"></span>
+                                <span>Delivery Status : {data.deliveryStatus}</span>
+                            </h5>
+                            <h5>Delivery By : {data.deliveryDate}</h5>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <c-e-commerce-footer></c-e-commerce-footer>
+
+</template>

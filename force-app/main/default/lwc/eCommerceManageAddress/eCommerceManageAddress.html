@@ -1,0 +1,76 @@
+<template>
+    <div class="address-container">
+        <span class="tab-label">Manage Address</span>
+        <div class="all-address-container">
+            <div class="add-address-option" onclick={onAddAddress}>
+                <lightning-icon icon-name="utility:add" alternative-text="Add" title="Add Address"></lightning-icon>
+                <h1 class="add-option">ADD A NEW ADDRESS</h1>
+            </div>
+
+            <div if:true={addresses} class="address-block">
+                <template for:each={addresses} for:item="address">
+                    <div key={address._id} data-id={address._id} class="address-details-container">
+                        <div class="address-details">
+                            <div class="address-action">
+                                <lightning-icon icon-name="utility:threedots_vertical" alternative-text="Action"
+                                    size="xx-small" title="Action"></lightning-icon>
+                                <ul class="edit-delete-options">
+                                    <li data-id={address._id} onclick={onEdit}>Edit</li>
+                                    <li data-id={address._id} onclick={onDelete}>Delete</li>
+                                </ul>
+                            </div>
+                            <label for="primary-info"><span>{address.label}</span></label>
+                            <span class="primary-info">
+                                <h2>{address.name}</h2>
+                                <span class="contact-info">
+                                    <lightning-icon icon-name="utility:call" size="x-small"
+                                        title="large size"></lightning-icon>
+                                    <h2>
+                                        <a href="#">{address.phoneNumber}</a>
+                                    </h2>
+                                </span>
+                            </span>
+                            <span class="address-info">
+                                <span><lightning-icon icon-name="custom:custom107" alternative-text="Connected"
+                                        size="x-small" title="large size"></lightning-icon></span>
+                                <p>{address.apartmentNumber}, {address.area}, {address.city} {address.state} -
+                                    {address.zipCode}</p>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div key={address._id} data-id={address._id} class="edit-address">
+                        <div class="edit-container">
+                            <div class="edit-block1">
+                                <lightning-input data-id={address._id} type="text" name="name" label="Name"
+                                    value={address.name}></lightning-input>
+                                <lightning-input data-id={address._id} type="text" name="phoneNumber"
+                                    label="Mobile Number" value={address.phoneNumber}></lightning-input>
+                                <lightning-input data-id={address._id} type="text" name="zipCode" label="Pin code"
+                                    value={address.zipCode}></lightning-input>
+                                <lightning-input data-id={address._id} type="text" name="apartmentNumber"
+                                    label="Apartment/Building No." value={address.apartmentNumber}></lightning-input>
+                            </div>
+                            <div class="edit-block2">
+                                <c-places-auto-complete address-id={address._id} selected-prediction={address.area}
+                                    onselectedaddress={updateAddressFields}></c-places-auto-complete>
+                            </div>
+                            <div class="edit-block3">
+                                <lightning-input data-id={address._id} type="text" name="city"
+                                    label="City/Disctrict/Town" value={address.city}></lightning-input>
+                                <lightning-input data-id={address._id} type="text" name="state" label="State"
+                                    value={address.state}></lightning-input>
+                            </div>
+                            <lightning-button-group>
+                                <lightning-button label="Save" data-id={address._id}
+                                    onclick={onSave}></lightning-button>
+                                <lightning-button data-id={address._id} label="Cancel"
+                                    onclick={onCancel}></lightning-button>
+                            </lightning-button-group>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

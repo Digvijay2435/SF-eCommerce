@@ -1,0 +1,32 @@
+<template>
+    <lightning-modal-header label={headerLabel}></lightning-modal-header>
+    <lightning-modal-body>
+        <div class="address-change-container">
+            <template for:each={addresses} for:item="address">
+                <div key={address._id} class="address-grid">
+                    <div class="select-box">
+                        <input type="radio" data-id={address._id} onclick={onAddressSelection}>
+                    </div>
+                    <div class="address-details">
+                        <div class="address">
+                            <div class="address-label">
+                                <h2>{address.name}, {address.zipCode}</h2>
+                                <div>
+                                    <span>{address.label}</span>
+                                </div>
+                            </div>
+                            <div class="address-body">
+                                <p>{address.apartmentNumber}, {address.area}</p>
+                                <p>{address.city}, {address.state} {address.country}</p>
+                                <h4>{address.phoneNumber}</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <button class="slds-button slds-button_brand" onclick={onSaveAndContinue}>Save &amp; Continue</button>
+    </lightning-modal-footer>
+</template>

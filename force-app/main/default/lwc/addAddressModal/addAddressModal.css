@@ -1,0 +1,33 @@
+.edit-container {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border: 1px solid lightgray;
+    border-radius: 6px;
+    gap: 1rem 0;
+}
+
+.edit-block1,
+.edit-block3 {
+    display: grid;
+    grid-template-columns: auto;
+    gap: 1rem 2rem;
+}
+
+.edit-block2 {
+    width: 100%;
+}
+
+@media screen and (min-width:768px) {}
+
+@media screen and (min-width:1024px) {
+
+    .edit-block1,
+    .edit-block3 {
+        grid-template-columns: 40% 40%;
+    }
+
+    .edit-block2 {
+        width: 90%;
+    }
+}

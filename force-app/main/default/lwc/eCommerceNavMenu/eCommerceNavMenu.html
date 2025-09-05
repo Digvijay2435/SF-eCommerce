@@ -1,0 +1,131 @@
+<template>
+    <div class="navigation-bar">
+        <header class="navigation-container">
+            <div class="logo" onclick={navigateToHomePage}>
+                <img src={eCommerceLogo} alt="eCommerce Logo" onclick={navigateToHomePage}>
+            </div>
+
+            <div class="search-bar">
+                <lightning-input type="search" label="Search" variant="label-hidden"
+                    placeholder="Search Product, Brands ..." value={searchValue}
+                    onkeypress={searchHandler}></lightning-input>
+            </div>
+            <div class="actions">
+                <ul class="navigation-actions">
+                    <li onclick={navigateToHomePage}>
+                        <lightning-icon icon-name="utility:home" alternative-text="Home" size="xx-small"
+                            title="Home"></lightning-icon>
+                        <span>HOME</span>
+                    </li>
+                    <li>
+                        <lightning-icon icon-name="utility:connected_apps" alternative-text="Connected" size="xx-small"
+                            title="Top Deals"></lightning-icon>
+                        <span>TOP DEALS</span>
+                    </li>
+                    <li onclick={navigateToCartPage}>
+                        <lightning-icon icon-name="utility:cart" size="xx-small" title="Add to cart"
+                            onclick={navigateToCartPage}></lightning-icon>
+                        <span>MY CART</span>
+                    </li>
+                    <li>
+                        <div class="auth-actions" if:false={firstName}>
+                            <span class="signup" title="SIGN UP" onclick={navigateToRegisterPage}>SIGN UP</span>
+                            <span class="login" title="LOG IN" onclick={navigateToLoginPage}>LOGIN</span>
+                        </div>
+
+                        <div if:true={firstName} class="loggedin-dropdown">
+                            <button class="slds-button slds-button_base dropdown-btn">
+                                <lightning-icon class="user-icon" icon-name='action:user' alternative-text='user'
+                                    size='xx-small' title='user'></lightning-icon>
+                                <span>{firstName}</span>
+                            </button>
+                            <div class="loggedin-dropdown-items">
+                                <ul class="lg-actionlist">
+                                    <li data-section="personal-info" onclick={navigateToAccountPage}>
+                                        <lightning-icon icon-name="utility:user" alternative-text="My Profile" size="xx-small"
+                                            title="My Profile"></lightning-icon>
+                                        <span>MY PROFILE</span>
+                                    </li>
+                                    <li onclick={navigateToOrdersPage}>
+                                        <lightning-icon icon-name="utility:orders" alternative-text="My Orders" size="xx-small"
+                                            title="My Orders"></lightning-icon>
+                                        <span>MY ORDERS</span>
+                                    </li>
+                                    <li data-section="whishlist" onclick={navigateToWishlist}>
+                                        <lightning-icon icon-name="utility:favorite" alternative-text="My Wishlist"
+                                            size="xx-small" title="My Wishlist"></lightning-icon>
+                                        <span>MY WISHLIST</span>
+                                    </li>
+                                    <li onclick={logout}>
+                                        <lightning-icon icon-name="utility:power" alternative-text="User" size="xx-small"
+                                            title="user"></lightning-icon>
+                                        <span>LOG OUT</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="hamburger-menu" onclick={toggleMenu}>
+                    <div class="bar1 bar"></div>
+                    <div class="bar2 bar"></div>
+                    <div class="bar3 bar"></div>
+                    <div class="small-screen-menu">
+                        <ul class="sm-actionlist">
+                            <li if:true={firstName} data-section="personal-info" onclick={navigateToAccountPage}>
+                                <lightning-icon icon-name="utility:user" alternative-text={firstName} size="xx-small"
+                                    title={firstName}></lightning-icon>
+                                <span>{firstName}</span>
+                            </li>
+                            <li if:true={firstName} data-section="address" onclick={navigateToAccountPage}>
+                                <lightning-icon icon-name="utility:checkin" alternative-text="My Address"
+                                    size="xx-small" title="My Address"></lightning-icon>
+                                <span>MY ADDRESS</span>
+                            </li>
+                            <li if:false={firstName} onclick={navigateToHomePage}>
+                                <lightning-icon icon-name="utility:home" alternative-text="Home" size="xx-small"
+                                    title="Home"></lightning-icon>
+                                <span>HOME</span>
+                            </li>
+                            <li>
+                                <lightning-icon icon-name="utility:connected_apps" alternative-text="Connected"
+                                    size="xx-small" title="Top Deals"></lightning-icon>
+                                <span>TOP DEALS</span>
+                            </li>
+                            <li onclick={navigateToCartPage}>
+                                <lightning-icon icon-name="utility:cart" size="xx-small" title="Add to cart"
+                                    onclick={navigateToCartPage}></lightning-icon>
+                                <span>MY CART</span>
+                            </li>
+                            <li if:true={firstName} onclick={navigateToOrdersPage}>
+                                <lightning-icon icon-name="utility:orders" alternative-text="My Orders" size="xx-small"
+                                    title="My Orders"></lightning-icon>
+                                <span>MY ORDERS</span>
+                            </li>
+                            <li if:true={firstName} data-section="whishlist" onclick={navigateToWishlist}>
+                                <lightning-icon icon-name="utility:favorite" alternative-text="My Wishlist"
+                                    size="xx-small" title="My Wishlist"></lightning-icon>
+                                <span>MY WISHLIST</span>
+                            </li>
+                            <li if:true={firstName} onclick={logout}>
+                                <lightning-icon icon-name="utility:power" alternative-text="User" size="xx-small"
+                                    title="user"></lightning-icon>
+                                <span>LOG OUT</span>
+                            </li>
+                            <li>
+                                <div class="small-screen-actions">
+                                    <span if:false={firstName} class="signup" title="SIGN UP"
+                                        onclick={navigateToRegisterPage}>SIGN UP</span>
+                                    <span if:false={firstName} class="login" title="LOG IN"
+                                        onclick={navigateToLoginPage}>LOGIN</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+    <div class="overlay"></div>
+</template>

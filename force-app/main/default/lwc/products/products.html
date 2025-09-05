@@ -1,0 +1,75 @@
+<template>
+
+    <c-e-commerce-nav-menu onsearch={onProductSearch}></c-e-commerce-nav-menu>
+
+    <section>
+
+        <div class="spinner" if:true={displaySpinner}>
+            <c-spinner></c-spinner>
+        </div>
+
+        <div class="product-list" if:false={displaySpinner}>
+            
+            <div class="search-text" if:true={metadata}>
+                <h2>Showing {selectedPageIndex} - {metadata.noOfPages} pages for "{searchInput}"</h2>
+            </div>
+
+            <div class="search-text" if:true={errorMessage}>
+                <h2>{errorMessage}</h2>
+            </div>
+
+            <div class="products" if:true={products}>
+                <template for:each={products} for:item="product">
+                    <div key={product._id} class="product-tile">
+                        <div class="product-image">
+                            <img data-category={product.category} src={product.imageUrl} alt={product.name}>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-header">
+                                <div class="product-name">
+                                    <h1>{product.name}</h1>
+                                    <template for:each={product.features} for:item="feature">
+                                        <span key={feature}>{feature}</span>
+                                    </template>
+    
+                                </div>
+                                <div class="rating-reviews">
+                                    <div class="rating">
+                                        <lightning-icon icon-name="utility:favorite" alternative-text="Rating"
+                                            size="xx-small" title="Rating"></lightning-icon>
+                                        <h3>{product.rating}</h3>
+                                    </div>
+                                    <h3>{product.reviews_count} Ratings</h3>
+                                </div>
+    
+                                <div class="description">
+                                    <p>{product.description}</p>
+                                </div>
+    
+                                <div class="delivery-details">
+                                    <lightning-icon icon-name="utility:warning" alternative-text="In Progress" size="medium"
+                                        title="In Progress"></lightning-icon>
+                                    <p>Express Delivery in 2 Days (Delivery Logic is in progress)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-pricing">
+                            <h1>{product.currency} {product.price}</h1>
+                            <button class="slds-button slds-button_brand" data-id={product._id} onclick={addToCart}>Add To
+                                Cart</button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <div class="pagination" if:true={pagesArray}>
+                <div class="all-pages">
+                    <template for:each={pagesArray} for:item="page">
+                        <div key={page} data-id={page} class="pages" onclick={onPageSelection}>{page}</div>
+                    </template>
+                </div>
+            </div>  
+        </div>
+        <c-e-commerce-footer></c-e-commerce-footer>
+    </section>
+    
+</template>

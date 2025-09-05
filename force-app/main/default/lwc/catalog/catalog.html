@@ -1,0 +1,30 @@
+<template>
+    <div>
+        <c-e-commerce-nav-bar onlogin={handleLoginClick}></c-e-commerce-nav-bar>
+    </div>
+    <div id="products-container" class="slds-theme_default">
+        <lightning-layout multiple-rows="true">
+            <template for:each={products} for:item="product">
+                <lightning-layout-item key={product._id} size="12" small-device-size="6" medium-device-size="4"
+                    large-device-size="3" padding="around-small">
+                    <lightning-layout multiple-rows="true">
+                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+                            large-device-size="6" padding="around-small">
+                            <img src={product.imageUrl} alt="product_image">
+                        </lightning-layout-item>
+                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+                            large-device-size="6" padding="around-small">
+                            <h3>{product.name}</h3>
+                            <h4>{product.price}</h4>
+                            <p>{product.features}</p>
+                            <button class="slds-button slds-button_outline-brand slds-var-p-around_xx-small" data-id={product._id} onclick={addToCart}>
+                                <lightning-icon data-id={product._id} icon-name="utility:cart" title="Add to Cart"></lightning-icon>
+                                <span data-id={product._id}>Add To Cart</span>
+                            </button>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </lightning-layout-item>
+            </template>
+        </lightning-layout>
+    </div>
+</template>

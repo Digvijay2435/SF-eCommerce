@@ -1,0 +1,44 @@
+<template>
+    <c-e-commerce-nav-menu></c-e-commerce-nav-menu>
+
+    <section>
+        <div class="slide-container">
+            <template for:each={advertisingBanners} for:item="banner">
+                <div key={banner.index} class="slides">
+                    <img class="active" src={banner.imageUrl} alt="Banner">
+                </div>
+            </template>
+            <div class="dots-container">
+                <template for:each={advertisingBanners} for:item="banner">
+                    <div key={banner.index} data-id={banner.index} class="dot dot-animation" onclick={switchImages}>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <c-e-commerce-top-categories section-label="BEST OF" category-name="monitor"
+            limit="5"></c-e-commerce-top-categories>
+
+        <c-e-commerce-top-categories section-label="TOP SELLING" category-name="laptop"
+            limit="5"></c-e-commerce-top-categories>
+
+
+
+        <div class="announcements">
+            <video title="coming-soon" autoplay muted loop>
+                <source src={comingSoonPlayer} type="video/mp4">
+            </video>
+
+            <video title="premium-category" autoplay muted loop>
+                <source src={premiumCategoryPlayer} type="video/mp4">
+            </video>
+
+            <c-ecommerce-top-selling section-label="TRENDING" category-label="smartphones"></c-ecommerce-top-selling>
+        </div>
+
+    </section>
+
+    <footer>
+        <c-e-commerce-footer></c-e-commerce-footer>
+    </footer>
+</template>

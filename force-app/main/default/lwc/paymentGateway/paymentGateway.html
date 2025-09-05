@@ -1,0 +1,25 @@
+<template>
+    <lightning-modal-header label={headerLabel}></lightning-modal-header>
+    <lightning-modal-body>
+        <div class="payment-method-container">
+            <template for:each={paymentMethods} for:item="paymentMethod">
+                <div class="payment-method-card" key={paymentMethod._id}>
+                    <div class="select-method">
+                        <input type="radio" data-id={paymentMethod._id} onclick={onPayMethodSelection}>
+                    </div>
+                    <div class="logo">
+                        <img src={upiLogo} alt="UPI logo">
+                    </div>
+                    <div class="upi-info">
+                        <h1>{paymentMethod.upi.name}</h1>
+                        <h2>UPI - {paymentMethod.upi.upi_id}</h2>
+                        <span>{paymentMethod.phoneNumber}</span>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <button class="slds-button slds-button_brand" onclick={onPay}>Pay >></button>
+    </lightning-modal-footer>
+</template>

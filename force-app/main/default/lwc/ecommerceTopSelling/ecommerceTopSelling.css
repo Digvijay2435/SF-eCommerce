@@ -1,0 +1,97 @@
+section {
+    display: grid;
+    grid-template-columns: 100%;
+    width: 100%;
+}
+
+.top-selling-products {
+    align-self: center;
+    justify-items: center;
+}
+
+.products-conatiner {
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+    padding: 1rem 0;
+}
+
+.container-label {
+    margin: 1rem 1rem 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #093d65;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: auto auto;
+    padding: 1rem;
+    gap: 0.5rem;
+}
+
+.product-info img {
+    width: 30%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 0;
+    border: 1px solid #ebebeb;
+    cursor: pointer;
+}
+
+span[title="Name"] {
+    text-align: center;
+    font-size: 12px;
+    padding: 0 1rem;
+}
+
+span[title="Price"] {
+    text-align: center;
+    color: green;
+    font-size: 14px;
+}
+
+svg{
+    width: 20px;
+    cursor: pointer;
+}
+
+@media screen and (min-width:768px) {
+
+    .products {
+        grid-template-columns: auto auto auto auto;
+    }
+
+    .product-info img {
+        width: 30%;
+    }
+
+}
+
+@media screen and (min-width:1024px) {
+
+
+    .product-info img {
+        width: 20%;
+    }
+
+    .products {
+        grid-template-columns: auto auto;
+    }
+
+}

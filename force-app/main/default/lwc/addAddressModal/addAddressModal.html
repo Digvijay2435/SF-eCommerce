@@ -1,0 +1,26 @@
+<template>
+    <lightning-modal-header label={headerLabel}></lightning-modal-header>
+    <lightning-modal-body>
+        <div class="edit-container">
+            <div class="edit-block1">
+                <lightning-input type="text" name="name" label="Name"></lightning-input>
+                <lightning-input type="text" name="phoneNumber" label="Mobile Number"></lightning-input>
+                <lightning-input type="text" name="zipCode" data-id="zipcode" label="Pin code"></lightning-input>
+                <lightning-input type="text" name="apartmentNumber" label="Apartment/Building No."></lightning-input>
+            </div>
+            <div class="edit-block2">
+                <c-places-auto-complete selected-prediction={area} onselectedaddress={updateAddressFields}></c-places-auto-complete>
+            </div>
+            <div class="edit-block3">
+                <lightning-input type="text" name="city" data-id="city" label="City/Disctrict/Town"></lightning-input>
+                <lightning-input type="text" name="state" data-id="state" label="State"></lightning-input>
+            </div>
+        </div>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button-group>
+            <lightning-button label="Save" onclick={onSave}></lightning-button>
+            <lightning-button label="Cancel" onclick={onCancel}></lightning-button>
+        </lightning-button-group>
+    </lightning-modal-footer>
+</template>

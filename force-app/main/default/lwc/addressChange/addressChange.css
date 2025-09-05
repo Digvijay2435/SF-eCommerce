@@ -1,0 +1,57 @@
+.address-change-container{
+    display: grid;
+    grid-template-columns: auto;
+    gap: 1rem;
+}
+
+
+.address-grid {
+    display: grid;
+    grid-template-columns: 20% 80%;
+    border: 1px solid #f0f0f0;
+    padding: 1rem 4px;
+}
+
+.select-box{
+    justify-self: center;
+    align-self: center;
+}
+
+.address-label{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.address-label span {
+    font-size: 12px;
+    border-radius: 4px;
+    padding: 2px 6px;
+    background-color: darkmagenta;
+    color: white;
+}
+
+.address-body{
+    color: gray;
+    padding-top: 10px;
+}
+
+h2{
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+@media screen and (min-width:768px) {
+    .address-change-container{
+        grid-template-columns: auto auto;
+    }
+
+    .address-label{
+        flex-direction: row;
+    }
+}
+
+@media screen and (min-width:1024px) {
+
+}

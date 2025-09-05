@@ -1,0 +1,152 @@
+.address-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: white;
+    border-radius: 6px;
+    padding: 0.5rem;
+}
+
+.tab-label {
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.primary-info{
+    font-size: 14px;
+}
+
+label span{
+    background: #0176D3;
+    color: white;
+    border: none;
+}
+
+.add-address-option {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    border: 1px solid lightgray;
+    padding: 1rem;
+    cursor: pointer;
+}
+
+.all-address-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.address-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem 0;
+}
+
+.address-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border: 1px solid lightgray;
+    padding: 1rem;
+    position: relative;
+    border-radius: 4px;
+}
+
+.primary-info {
+    display: flex;
+    gap: 2rem;
+}
+
+label span {
+    border: 1px solid gray;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+.address-action {
+    position: absolute;
+    right: 1rem;
+}
+
+.address-info, .contact-info{
+    display:flex;
+    gap:0.5rem;
+    align-items: center;
+}
+
+.contact-info lightning-icon{
+    --sds-c-icon-color-foreground-default: #0176D3;
+}
+
+.edit-delete-options {
+    display: none;
+    padding: 12px;
+    box-shadow: 1px 1px 4px 1px gray;
+    border-radius: 4px;
+}
+
+li {
+    cursor: pointer;
+}
+
+li:hover {
+    color: #0176D3;
+}
+
+li:not(:last-child) {
+    margin-bottom: 10px;
+}
+
+.address-action:hover .edit-delete-options {
+    display: block;
+}
+
+.address-action:hover lightning-icon {
+    display: none;
+}
+
+
+.edit-address {
+    display: none;
+}
+
+.edit-container {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border: 1px solid lightgray;
+    border-radius: 6px;
+    gap: 1rem 0;
+}
+
+.edit-block1,
+.edit-block3 {
+    display: grid;
+    grid-template-columns: auto;
+    gap: 1rem;
+}
+
+
+.edit-block2 {
+    width: 100%;
+}
+
+
+@media screen and (min-width:768px) {}
+
+@media screen and (min-width:1024px) {
+    .address-container {
+        padding: 2rem;
+    }
+
+    .edit-block2 {
+        width: 90%;
+    }
+
+    .edit-block1,
+    .edit-block3 {
+        grid-template-columns: 40% 40%;
+        gap: 1rem 2rem;
+    }
+}

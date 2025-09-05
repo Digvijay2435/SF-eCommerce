@@ -1,0 +1,207 @@
+section {
+    margin-top: 1rem;
+    width: 100%;
+    min-height: calc(100vh - 75px);
+    display: grid;
+    grid-template-columns: auto;
+    grid-template-rows: 1fr auto;
+    justify-self: center;
+    align-items: start;
+    gap: 1rem;
+}
+
+.spinner {
+    justify-self: center;
+    align-self: center;
+}
+
+.product-list {
+    width: 100%;
+    background-color: white;
+    justify-self: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.product-tile {
+    border: 1px solid #f0f0f0;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: auto;
+    gap: 1rem;
+}
+
+.product-tile:not(:last-child) {
+    margin-bottom: 1rem;
+}
+
+.product-image {
+    justify-self: center;
+    align-self: center;
+}
+
+.product-image img {
+    cursor: pointer;
+    height: 100%;
+    object-fit: fill;
+}
+
+img[data-category="smartphones"] {
+    width: 80px;
+}
+
+img[data-category="laptop"] {
+    width: 180px;
+}
+
+img[data-category="monitor"] {
+    width: 180px;
+}
+
+.product-header{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+}
+
+.all-pages {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.pages {
+    padding: 8px 12px;
+    background-color: #73bdff;
+    color: white;
+    cursor: pointer;
+}
+
+lightning-icon[title="Rating"] {
+    --sds-c-icon-color-foreground-default: white;
+}
+
+.rating {
+    background-color: cadetblue;
+    color: white;
+    padding: 6px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    border-radius: 4px;
+
+}
+
+.rating-reviews {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.product-pricing {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.delivery-details {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+h1 {
+    font-size: 16px;
+    font-weight: 600;
+    display: inline;
+}
+
+h2 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+span {
+    font-size: 14px;
+}
+
+span::before {
+    content: "";
+    padding-left: 4px;
+}
+
+span:not(:last-child)::after {
+    content: "|";
+}
+
+button {
+    --slds-c-button-brand-color-background: #FF9F00;
+    --slds-c-button-brand-color-background-hover: #FB641B;
+    --slds-c-button-brand-color-border: white;
+}
+
+lightning-icon {
+    --sds-c-icon-color-foreground-default: rgb(255, 208, 0);
+}
+
+
+
+@media screen and (min-width:768px) {
+
+    section {
+        width: 100%;
+    }
+
+    .product-header{
+        gap: 0.5rem;
+    }
+
+    .product-tile {
+        grid-template-columns: 40% auto;
+    }
+
+    .img[data-category="laptop"] {
+        width: 140px;
+    }
+
+    .product-details {
+        grid-row: 1 / span 2;
+        grid-column: 2;
+    }
+}
+
+@media screen and (min-width:1024px) {
+
+    section{
+        width: 80%;
+    }
+
+    .product-tile {
+        grid-template-columns: 30% 50% 20%;
+        gap: 0;
+    }
+
+    .product-pricing{
+        gap: 0;
+        justify-content: space-between;
+    }
+
+    .product-details {
+        grid-row: auto;
+        grid-column: auto;
+    }
+
+}

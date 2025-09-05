@@ -1,0 +1,107 @@
+<template>
+
+    <c-e-commerce-nav-menu></c-e-commerce-nav-menu>
+
+    <div class="spinner" if:true={isLoading}>
+        <c-spinner></c-spinner>
+    </div>
+    <div class="unauthorized-user" if:true={displayEmptyCart}>
+        <div class="empty-cart-container">
+            <img src={emptyCartImg} alt="Empty Cart">
+            <h1>Your cart is empty !!</h1>
+            <h2 if:true={userDetails}>Shop today's deal now</h2>
+            <h2 if:false={userDetails}>Please <a href="#">sign up</a> or <a href="#">log in</a> to add items to your cart!</h2>
+            <button if:true={userDetails} class="slds-button slds-button_brand" onclick={navigateToHomePage}>Shop Now</button>
+        </div>
+    </div>
+
+    <div class="cart-container" if:true={displayCart}>
+        <div class="product-container">
+            <div class="address-container">
+                <div class="shipping-address">
+                    <h3>Deliver to: {address.name}, {address.zipCode}</h3>
+                    <h4>{address.apartmentNumber}, {address.area}, {address.city} {address.state} </h4>
+                </div>
+                <div class="address-change-action">
+                    <button class="slds-button slds-button_brand" onclick={onChangeAddressClick}>Change</button>
+                </div>
+            </div>
+
+            <template for:each={cartData} for:item="data">
+                <div key={data.productId._id} class="product-summary">
+                    <div class="product-image">
+                        <img src={data.productId.imageUrl} alt="Product Image">
+                    </div>
+                    <div class="product-info">
+                        <h2>{data.productId.name}</h2>
+                        <h4>{data.productId.description}</h4>
+
+                        <h1>{data.productId.currency} {data.productId.price}</h1>
+
+                        <div>
+                            <div class="quantity-container">
+                                <button class="quantity-count decrement-btn" data-id={data.productId._id}
+                                    data-name="left" onclick={handleDecrement}
+                                    disabled={data.disabledDecrement}>-</button>
+                                <input class="quantity-count product-qty" type="text" data-id={data.productId._id}
+                                    value={data.quantity}>
+                                <button class="quantity-count increment-btn" data-id={data.productId._id}
+                                    data-name="right" onclick={handleIncrement}>+</button>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="delivery-details">
+                        <div class="delivery-status">
+                            <p>Delivery in 2 Days</p>
+                        </div>
+                        <div class="cart-actions">
+                            <button class="slds-button slds-button_brand" onclick={removeProduct}
+                                data-id={data.productId._id}>Remove</button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <div class="pricing">
+            <div class="pricing-summary">
+                <header>
+                    <h1>PRICE DETAILS</h1>
+                    <hr class="solid">
+                </header>
+
+                <div class="pricing-details">
+                    <div class="column-label">
+                        <span>Price ({itemCount} item)</span>
+                    </div>
+                    <div class="column-value">{totalPrice}</div>
+                    <div class="column-label">
+                        <span>Discount</span>
+                    </div>
+                    <div class="column-value">{discountedAmount}</div>
+                    <div class="column-label">
+                        <span>Delivery Charges</span>
+                    </div>
+                    <div class="column-value">0</div>
+                </div>
+
+                <footer>
+                    <hr class="dotted">
+                    <div class="total-amount">
+                        <span class="column-label">Total Amount</span>
+                        <span class="column-value">{finalAmount}</span>
+                    </div>
+                    <hr class="dotted">
+
+                    <div class="place-order">
+                        <button onclick={onPlaceOrder}>
+                            Place Order
+                        </button>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+</template>

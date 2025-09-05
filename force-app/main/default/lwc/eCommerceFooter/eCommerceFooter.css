@@ -1,0 +1,132 @@
+footer {
+    width: 100%;
+    background-color: black;
+    color: white;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 1rem;
+    padding: 2rem 1rem 1rem 1rem;
+}
+
+.company-info {
+    display: grid;
+    justify-items: center;
+    grid-template-columns: 100%;
+}
+
+.about-us,
+.help,
+.consumer-policy,
+.social-media,
+.mailing-address,
+.current-address {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mailing-address,
+.current-address {
+    display: none;
+}
+
+.payment-methods {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+ul {
+    display: none;
+}
+
+.payment-methods img {
+    width: 40px;
+}
+
+.copyright {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    grid-row: 2;
+}
+
+.copyright img {
+    width: 20px;
+}
+
+.social-media img {
+    width: 25px;
+}
+
+ul li:not(:last-child) {
+    padding-bottom: 4px;
+}
+
+.advertisement {
+    display: grid;
+    gap: 1rem;
+    justify-content: center;
+    justify-items: center;
+}
+
+span {
+    font-weight: 600;
+}
+
+a {
+    text-decoration: none;
+}
+
+li,
+a,
+p {
+    font-size: 12px;
+}
+
+@media screen and (min-width:768px) {
+    .company-info {
+        width: 100%;
+        justify-content: space-between;
+        grid-template-columns: auto auto auto auto;
+        gap: 1rem;
+    }
+
+    ul {
+        display: block;
+    }
+
+    .copyright {
+        grid-row: auto;
+    }
+
+    .advertisement {
+        width: 100%;
+        grid-template-columns: auto auto;
+        justify-content: space-between;
+        justify-items: normal;
+    }
+}
+
+@media screen and (min-width:1024px) {
+
+    .container {
+        justify-self: center;
+        width: 80%;
+        padding: 2rem 1rem;
+    }
+
+    .company-info {
+        grid-template-columns: auto auto auto auto auto auto;
+        gap: 0;
+    }
+
+    .mailing-address,
+    .current-address {
+        display: block;
+    }
+
+}

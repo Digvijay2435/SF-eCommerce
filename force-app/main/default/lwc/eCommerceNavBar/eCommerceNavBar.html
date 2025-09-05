@@ -1,0 +1,32 @@
+<template>
+    <header>
+        <div class="brand">
+            <span>e-Commerce</span>
+        </div>
+
+        <nav>
+            <ul>
+                <li><span>Home</span></li>
+                <li><span>Top Deals</span></li>
+                <li><span>New Releases</span></li>
+                <li><lightning-icon class="icon-color" icon-name="utility:cart" alternative-text="AddToCart" title="Add to Cart" onclick={onCartClick}></lightning-icon></li>
+                <li class="login" onclick={loginHandler}><span>login</span></li>
+                <li class="sign-up"><span>Sign Up</span></li>
+            </ul>
+        </nav>
+
+        <div class="hamburger-menu" onclick={toggleMenu}>
+            <div class="bar1"></div>
+            <div class="bar2"></div>
+            <div class="bar3"></div>
+
+            <ul class="mobile-menu">
+                <li><span>Home</span></li>
+                <li><span>Top Deals</span></li>
+                <li><span>New Releases</span></li>
+                <li class="login" onclick={loginHandler}><span>login</span></li>
+                <li class="sign-up" onclick={signUpHandler}><span>Sign Up</span></li>
+            </ul>
+        </div>
+    </header>
+</template>

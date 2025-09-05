@@ -1,0 +1,48 @@
+<template>
+    
+    <c-e-commerce-nav-menu></c-e-commerce-nav-menu>
+
+    <section>
+
+        <div class="spinner" if:true={displaySpinner}>
+            <c-spinner></c-spinner>
+        </div>
+
+        <div class="wishlist-container" if:false={displaySpinner}>
+
+            <ul class="breadcrumb">
+                <li><a href="#" onclick={navigateToHomePage}>Home</a></li>
+                <li><a href="#" data-section="personal-info" onclick={navigateToAccountPage}>My Account</a></li>
+                <li>Wishlist</li>
+            </ul>
+    
+            <div class="unauthorized-user" if:false={wishlistData}>
+                <div class="empty-cart-container">
+                    <img src={emptyCartImg} alt="Empty Cart">
+                    <h2>No items in your wishlist yet.</h2>
+                    <h2>Browse our collection and save your top picks to find them easily later.</h2>
+                    <button class="slds-button slds-button_brand" onclick={navigateToHomePage}>Shop Now</button>
+                </div>
+            </div>
+    
+            <div class="cards" if:true={wishlistData}>
+                <template for:each={wishlistData} for:item="product">
+                    <div key={product._id} class="product-info">
+                        <img src={product.imageUrl} alt={product.name} data-category={product.category}  data-id={product._id} onclick={navigateToProductDetails}>
+                        <span title="Name"  data-id={product._id} onclick={navigateToProductDetails}>{product.name}</span>
+                        <span title="Price"  data-id={product._id} onclick={navigateToProductDetails}>{product.currency} {product.price}</span>
+    
+                        <button class="slds-button slds-button_brand" data-id={product._id} onclick={addToCart}>Add To
+                            Cart</button>
+    
+                        <div class="remove" data-id={product._id} onclick={removeProduct}>
+                            <lightning-icon icon-name="utility:close" alternative-text="Remove" size="xx-small"
+                                title="Remove" data-id={product._id} onclick={removeProduct}></lightning-icon>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+    <c-e-commerce-footer></c-e-commerce-footer>
+</template>

@@ -1,0 +1,10 @@
+<template>
+    <div class="search">
+        <lightning-input type="text" label="Area" onchange={onAddressSearch} value={selectedPrediction}></lightning-input>
+        <ul if:true={predictions} class="prediction-list">
+            <template for:each={predictions} for:item="prediction">
+                <li key={prediction} title={prediction} data-value={prediction} onclick={onSelectValue}>{prediction}</li>
+            </template>
+        </ul>
+    </div>
+</template>

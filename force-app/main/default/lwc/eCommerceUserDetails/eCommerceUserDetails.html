@@ -1,0 +1,52 @@
+<template>
+    <c-e-commerce-nav-menu></c-e-commerce-nav-menu>
+    <section>
+        <div class="account-container">
+            <div class="account-actions">
+                <div class="greetings">
+                    <lightning-icon icon-name="utility:agent_astro" alternative-text="avatar" size="small"
+                        title="avatar"></lightning-icon>
+                    <div>
+                        <h4>Hello,</h4>
+                        <h1>Digvijay Singh Chauhan</h1>
+                    </div>
+                </div>
+                <div class="action-items">
+                    <div class="my-orders">
+                        <lightning-icon class="action-icons" icon-name="standard:orders" alternative-text="orders"
+                            size="small" title="orders"></lightning-icon>
+                        <h1>My Orders</h1>
+                    </div>
+                    <div class="account-settings">
+                        <div class="label">
+                            <lightning-icon class="action-icons" icon-name="utility:user" alternative-text="User"
+                                size="small" title="user"></lightning-icon>
+                            <h1>Account Settings</h1>
+                        </div>
+                        <div class="settings">
+                            <ul>
+                                <li data-section="personal-info" onclick={handleNavigation}>Profile Information</li>
+                                <li data-section="address" onclick={handleNavigation}>Manage Addresses</li>
+                                <li data-section="wishlist" onclick={navigateToWishlist}>My Whishlist</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="logout">
+                        <lightning-icon class="action-icons" icon-name="utility:power" alternative-text="User"
+                            size="small" title="user"></lightning-icon>
+                        <h1>Logout</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="details-section">
+                <div class="personal-info" if:true={showPersonalInfo}>
+                    <c-e-commerce-personal-info></c-e-commerce-personal-info>
+                </div>
+                <div class="address" if:true={showAddress}>
+                    <c-e-commerce-manage-address></c-e-commerce-manage-address>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>

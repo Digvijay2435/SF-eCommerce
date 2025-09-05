@@ -1,0 +1,32 @@
+.payment-method-container{
+    display: grid;
+    grid-template-columns: 50% 50%;
+    width: 80%;
+    margin: 0 auto;
+}
+
+.payment-method-card{
+    display: grid;
+    grid-template-columns: auto auto auto;
+}
+
+.upi-info{
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.select-method{
+    justify-self: center;
+    align-self: center;
+}
+
+h1{
+    font-size: 14px;
+    font-weight: 600;
+}
+
+h2{
+    font-size: 12px;
+    font-weight: 600;
+}

@@ -1,0 +1,72 @@
+<template>
+    <footer>
+        <div class="container">
+            <div class="company-info">
+                <div class="about-us">
+                    <span>ABOUT US</span>
+                    <ul>
+                        <li>CONTACT US</li>
+                        <li>ABOUT US</li>
+                        <li>CAREERS</li>
+                    </ul>
+                </div>
+                <div class="help">
+                    <span>HELP</span>
+                    <ul>
+                        <li>PAYMENT</li>
+                        <li>SHIPPING</li>
+                    </ul>
+                </div>
+                <div class="consumer-policy">
+                    <span>CONSUMER POLICY</span>
+                    <ul>
+                        <li>CANCELLATION & RETURNS</li>
+                        <li>TERMS OF USE</li>
+                        <li>SECURITY</li>
+                        <li>PRIVACY</li>
+                    </ul>
+                </div>
+                <div class="social-media">
+                    <span>SOCIAL</span>
+                    <ul>
+                        <template for:each={socialMedia} for:item="media">
+                            <li key={media}><img src={media} alt="social-media"></li>
+                        </template>
+                    </ul>
+                </div>
+                <div class="mailing-address">
+                    <span>MAIL US:</span>
+                    <ul>
+                        <li>EMAIL : <a href="#">DIGVIJAY2435CHAUHAN@GMAIL.COM</a></li>
+                        <li>A-1301, THE MIRACLE, PIMPLE SAUDAGAR,</li>
+                        <li>HOUSING SOCIETY IN PIMPRI CHINCHWAD,</li>
+                        <li>PUNE, 411027,</li>
+                        <li>MAHARASHTRA, INDIA</li>
+                    </ul>
+                </div>
+                <div class="current-address">
+                    <span>ADDRESS:</span>
+                    <ul>
+                        <li>A-1301, THE MIRACLE, PIMPLE SAUDAGAR,</li>
+                        <li>HOUSING SOCIETY IN PIMPRI CHINCHWAD,</li>
+                        <li>PUNE, 411027,</li>
+                        <li>MAHARASHTRA, INDIA</li>
+                        <li>TELEPHONE : <a href="#">+91-9981330699</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="advertisement">
+                <div class="copyright">
+                    <img src={copyright} alt="Copyright">
+                    <p>DIGVIJAY SINGH CHAUHAN</p>
+                </div>
+                <div class="payment-methods">
+                    <template for:each={paymentMethods} for:item="method">
+                        <img key={method} src={method} alt="payment-mode">
+                    </template>
+                </div>
+            </div>
+        </div>
+    </footer>
+</template>

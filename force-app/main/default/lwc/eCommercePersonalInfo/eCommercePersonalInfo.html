@@ -1,0 +1,58 @@
+<template>
+    <section>
+        <div class="profile-info-container" if:true={user}>
+            <div class="title-wrapper">
+                <label for="user-name">Personal Information</label>
+    
+                <div class="action">
+                    <button class="slds-button slds-button_brand edit" onclick={onEdit}>Edit</button>
+                    <button class="slds-button slds-button_brand save_n_cancel" onclick={onSave}>Save</button>
+                    <button class="slds-button slds-button_neutral save_n_cancel" onclick={onCancel}>Cancel</button>
+                </div>
+            </div>
+            <div class="user-name">
+                <div>
+                    <span for="firstname">First Name</span>
+                    <input type="text" name="firstName" data-id="Firstname" value={user.firstName} disabled required>
+                </div>
+                <div>
+                    <span for="lastName">Last Name</span>
+                    <input type="text" name="lastName" data-id="Lastname" value={user.lastName} disabled required>
+                </div>
+            </div>
+
+
+            <div class="gender">
+                <div class="title-wrapper">
+                    <label for="gender-option">Your Gender</label>
+                </div>
+                <div class="input-wrapper">
+                    <div class="options">
+                        <lightning-input class="gender" type="radio" label="Male" name="male" data-id="Male"
+                            onchange={onGenderUpdate} disabled></lightning-input>
+                        <lightning-input class="gender" type="radio" label="Female" name="female" data-id="Female"
+                            onchange={onGenderUpdate} disabled></lightning-input>
+                    </div>
+                </div>
+            </div>
+
+            <div class="email-address">
+                <div class="title-wrapper">
+                    <label for="email-option">Email Address</label>
+                </div>
+                <div class="input-wrapper">
+                    <input type="text" name="email" data-id="Email" value={user.email} disabled required>
+                </div>
+            </div>
+
+            <div class="mobile-number">
+                <div class="title-wrapper">
+                    <label for="mobile-option">Mobile Number</label>
+                </div>
+                <div class="input-wrapper">
+                    <input type="text" name="phoneNumber" data-id="Phone Number" value={user.phoneNumber} disabled required>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
